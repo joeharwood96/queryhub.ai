@@ -1,0 +1,88 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// Stripe OAuth connection
+model StripeConnection {
+  id              String    @id @default(cuid())
+  clerkUserId     String    @unique
+  stripeAccountId String    
+  accessToken     String    // Encrypted OAuth token
+  refreshToken    String?   // Encrypted refresh token
+  scope           String[]  // OAuth permissions
+  livemode        Boolean   @default(false) // true for live, false for test
+  connectedAt     DateTime  @default(now())
+  lastUsedAt      DateTime  @default(now())
+  isActive        Boolean   @default(true)
+  
+  @@map("stripe_connections")
+}
+
+// Chat sessions for organizing conversations
+model ChatSession {
+  id          String    @id @default(cuid())
+  clerkUserId String
+  title       String    @default("New Chat")
+  preview     String?   // First user message preview
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+  messages    ChatMessage[]
+  queries     AIQuery[] // Link to analytics
+  
+  @@index([clerkUserId, updatedAt])
+  @@map("chat_sessions")
+}
+
+// Individual chat messages within sessions
+model ChatMessage {
+  id            String      @id @default(cuid())
+  chatSessionId String
+  role          String      // "user" or "assistant"
+  content       String
+  timestamp     DateTime    @default(now())
+  tokensUsed    Int?        // For assistant messages
+  session       ChatSession @relation(fields: [chatSessionId], references: [id], onDelete: Cascade)
+  
+  @@index([chatSessionId, timestamp])
+  @@map("chat_messages")
+}
+
+// AI conversation analytics (enhanced)
+model AIQuery {
+  id            String       @id @default(cuid())
+  clerkUserId   String
+  chatSessionId String?      // Link to chat session
+  messageId     String?      // Link to specific message
+  question      String       // User's question in plain English
+  answer        String       // AI's response with data analysis
+  tokensUsed    Int?         // OpenAI tokens consumed
+  responseTime  Int?         // Response time in milliseconds
+  success       Boolean      @default(true)
+  errorMessage  String?      // If query failed
+  createdAt     DateTime     @default(now())
+  session       ChatSession? @relation(fields: [chatSessionId], references: [id], onDelete: SetNull)
+  
+  @@index([clerkUserId, createdAt])
+  @@map("ai_queries")
+}
+
+// Simple usage tracking for billing
+model Usage {
+  id           String    @id @default(cuid())
+  clerkUserId  String
+  queriesUsed  Int       @default(0)
+  month        String    // Format: "2025-01"
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+  
+  @@unique([clerkUserId, month])
+  @@map("usage")
+}

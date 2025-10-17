@@ -1,0 +1,42 @@
+<svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background circle with gradient -->
+  <defs>
+    <linearGradient id="bgGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#000000;stop-opacity:0.05" />
+      <stop offset="100%" style="stop-color:#000000;stop-opacity:0.1" />
+    </linearGradient>
+    <linearGradient id="iconGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#000000" />
+      <stop offset="100%" style="stop-color:#333333" />
+    </linearGradient>
+  </defs>
+  
+  <!-- Background circle -->
+  <circle cx="32" cy="32" r="30" fill="url(#bgGradient)" stroke="url(#iconGradient)" stroke-width="1"/>
+  
+  <!-- Central hub node -->
+  <circle cx="32" cy="32" r="4" fill="url(#iconGradient)"/>
+  
+  <!-- Query/search elements - magnifying glass shape -->
+  <circle cx="24" cy="24" r="6" fill="none" stroke="url(#iconGradient)" stroke-width="2"/>
+  <line x1="28.5" y1="28.5" x2="33" y2="33" stroke="url(#iconGradient)" stroke-width="2" stroke-linecap="round"/>
+  
+  <!-- Data connection lines radiating from center -->
+  <line x1="32" y1="32" x2="32" y2="18" stroke="url(#iconGradient)" stroke-width="1.5" stroke-linecap="round"/>
+  <line x1="32" y1="32" x2="46" y2="32" stroke="url(#iconGradient)" stroke-width="1.5" stroke-linecap="round"/>
+  <line x1="32" y1="32" x2="32" y2="46" stroke="url(#iconGradient)" stroke-width="1.5" stroke-linecap="round"/>
+  <line x1="32" y1="32" x2="18" y2="32" stroke="url(#iconGradient)" stroke-width="1.5" stroke-linecap="round"/>
+  
+  <!-- Data nodes at connection endpoints -->
+  <circle cx="32" cy="18" r="2" fill="url(#iconGradient)"/>
+  <circle cx="46" cy="32" r="2" fill="url(#iconGradient)"/>
+  <circle cx="32" cy="46" r="2" fill="url(#iconGradient)"/>
+  <circle cx="18" cy="32" r="2" fill="url(#iconGradient)"/>
+  
+  <!-- Analytics chart elements -->
+  <path d="M40 24 L42 22 L44 25 L46 20" stroke="url(#iconGradient)" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="40" cy="24" r="1" fill="url(#iconGradient)"/>
+  <circle cx="42" cy="22" r="1" fill="url(#iconGradient)"/>
+  <circle cx="44" cy="25" r="1" fill="url(#iconGradient)"/>
+  <circle cx="46" cy="20" r="1" fill="url(#iconGradient)"/>
+</svg>
